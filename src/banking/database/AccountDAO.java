@@ -184,6 +184,19 @@ public class AccountDAO {
     public boolean updateBalance(String accountNumber, double newBalance)
             throws SQLException {
 
+        try (Connection connection = DatabaseConnection.getConnection()) {
+            return updateBalance(
+                connection, accountNumber, newBalance
+            );
+        }
+    }
+
+    // UPDATE ACCOUNT BALANCE USING A SHARED CONNECTION
+    public boolean updateBalance(
+            Connection connection,
+            String accountNumber,
+            double newBalance) throws SQLException {
+
         if (newBalance < 0) {
             throw new IllegalArgumentException(
                 "Account balance cannot be negative."
@@ -196,8 +209,8 @@ public class AccountDAO {
             WHERE ACCOUNT_NUMBER = ?
             """;
 
-        try (Connection connection = DatabaseConnection.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sql)) {
+        try (PreparedStatement statement =
+                connection.prepareStatement(sql)) {
 
             statement.setBigDecimal(
                 1, BigDecimal.valueOf(newBalance)
@@ -226,5 +239,4 @@ public class AccountDAO {
             return statement.executeUpdate() == 1;
         }
     }
-
 }

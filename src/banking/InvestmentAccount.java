@@ -4,7 +4,7 @@ package banking;
 public class InvestmentAccount extends Account {
 
     public InvestmentAccount(String accountNumber, double balance,
-                             Customer owner) {
+            Customer owner) {
         super(accountNumber, balance, owner);
 
         if (balance < 500) {
@@ -16,7 +16,7 @@ public class InvestmentAccount extends Account {
 
     // Used when restoring an existing account from the database.
     public InvestmentAccount(String accountNumber, double balance,
-                             Customer owner, boolean restoring) {
+            Customer owner, boolean restoring) {
         super(accountNumber, balance, owner);
     }
 
